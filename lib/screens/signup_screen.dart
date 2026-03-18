@@ -67,6 +67,9 @@ class _SignupScreenState extends State<SignupScreen> {
                   if (value == null || value.isEmpty) {
                     return "Email is required";
                   }
+                    if (!value.contains('@')){
+                      return 'invalid email';
+                    }
 
                   return null;
                 },
@@ -95,6 +98,9 @@ class _SignupScreenState extends State<SignupScreen> {
                   if (value == null || value.isEmpty) {
                     return "Password is required";
                   }
+                    if (value.length < 6){
+                      return 'password must be at least 6 characters';
+                    }
                   return null;
                 },
               ),
